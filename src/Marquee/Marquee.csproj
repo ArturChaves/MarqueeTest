@@ -1,15 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!--
-    Ponte MAUI: MarqueeView + handler + renderers nativos.
-    Somente MAUI e APIs das plataformas (WinUI/Windows App SDK e UIKit/Core Animation). Nenhuma lib externa.
-  -->
+  <!-- Somente MAUI + APIs nativas (WinUI/Composition e UIKit/Core Animation). Nenhuma lib externa. -->
   <PropertyGroup>
     <TargetFrameworks>net10.0-maccatalyst</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
     <UseMaui>true</UseMaui>
     <SingleProject>true</SingleProject>
-    <RootNamespace>Marquee.Maui</RootNamespace>
+    <RootNamespace>Marquee</RootNamespace>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
@@ -18,10 +15,6 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Marquee.Core\Marquee.Core.csproj" />
   </ItemGroup>
 
 </Project>
